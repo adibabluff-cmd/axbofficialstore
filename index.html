@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXB Community | Premium Gaming</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+:root{
+  --primary:#8b5cf6;
+  --contrast:#22d3ee;
+  --bg1:#08041a;
+  --bg2:#061620;
+  --text:#ffffff;
+  --muted:#c7d2fe;
+  --panel:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.14);
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  color:var(--text);
+  overflow-x:hidden;
+  background:
+    radial-gradient(circle at 15% 10%,color-mix(in srgb,var(--primary) 42%,transparent),transparent 30%),
+    radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--contrast) 35%,transparent),transparent 32%),
+    radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--primary) 25%,transparent),transparent 35%),
+    linear-gradient(135deg,var(--bg1),var(--bg2));
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:58px 58px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+
+.navbar{
+  position:fixed;top:18px;left:50%;transform:translateX(-50%);
+  width:94%;min-height:76px;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:14px 28px;border-radius:24px;
+  background:rgba(5,5,18,.72);backdrop-filter:blur(22px);
+  border:1px solid var(--border);
+  box-shadow:0 24px 70px rgba(0,0,0,.38),0 0 40px color-mix(in srgb,var(--primary) 22%,transparent);
+}
+.logo{display:flex;align-items:center;gap:12px;font-family:'Orbitron';font-size:22px;font-weight:900}
+.logo-img{width:46px;height:46px;border-radius:15px;object-fit:cover;border:1px solid var(--border)}
+.logo .brand-main{color:white}
+.logo .brand-accent{color:var(--primary)}
+
+.nav-links{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav-links a,.admin-open{
+  text-decoration:none;color:white;padding:11px 16px;border-radius:14px;
+  background:rgba(255,255,255,.045);border:1px solid transparent;cursor:pointer;font:inherit;
+  transition:.25s;
+}
+.nav-links a:hover,.admin-open:hover{
+  border-color:color-mix(in srgb,var(--contrast) 55%,transparent);
+  background:color-mix(in srgb,var(--primary) 18%,transparent);
+}
+
+.view{display:none;min-height:100vh;padding:125px 50px 70px;animation:fadeUp .55s ease}
+.view.active{display:block}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 20px 60px}
+.hero-content{max-width:980px}
+.badge{
+  display:inline-flex;gap:9px;align-items:center;padding:11px 24px;border-radius:40px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 25%,transparent),color-mix(in srgb,var(--contrast) 18%,transparent));
+  border:1px solid color-mix(in srgb,var(--contrast) 38%,transparent);
+  color:var(--contrast);margin-bottom:28px;font-weight:900;
+}
+.hero h1{font-family:'Orbitron';font-size:82px;line-height:1.05;margin-bottom:22px;text-shadow:0 0 40px color-mix(in srgb,var(--primary) 35%,transparent)}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--primary),var(--contrast));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{max-width:760px;margin:auto;color:var(--muted);line-height:1.9;font-size:18px}
+
+.btn{
+  padding:14px 25px;border:none;border-radius:15px;cursor:pointer;font-weight:900;margin:6px;
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.25s;
+}
+.primary{background:linear-gradient(135deg,var(--primary),var(--contrast));color:#050816;box-shadow:0 0 30px color-mix(in srgb,var(--primary) 25%,transparent)}
+.secondary{background:rgba(255,255,255,.07);color:white;border:1px solid var(--border)}
+.danger{background:linear-gradient(135deg,#ef4444,#fb7185);color:white}
+.btn:hover{transform:translateY(-4px)}
+
+.section-title{text-align:center;font-size:42px;font-family:'Orbitron';margin-bottom:18px}
+.section-subtitle{text-align:center;max-width:760px;margin:0 auto 42px;color:var(--muted);line-height:1.8}
+
+.features,.home-paid{padding:90px 50px}
+.cards,.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+
+.card,.product-card{
+  border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
+  border:1px solid var(--border);backdrop-filter:blur(16px);padding:28px;
+  box-shadow:0 22px 70px rgba(0,0,0,.28);transition:.35s;
+}
+.card:hover,.product-card:hover{transform:translateY(-8px);box-shadow:0 0 45px color-mix(in srgb,var(--primary) 22%,transparent)}
+.card h3,.product-card h3{margin-bottom:12px}
+.card p,.product-card p{color:var(--muted);line-height:1.7}
+
+.product-card.free{cursor:pointer}
+.product-card.free i{font-size:38px;color:var(--contrast);margin-bottom:16px}
+
+.product-card.paid{padding:0;overflow:hidden;position:relative}
+.paid-image{width:100%;height:195px;object-fit:cover}
+.paid-info{padding:24px}
+.price-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.price-tag{font-size:22px;font-weight:900;color:var(--contrast)}
+.old-price{text-decoration:line-through;color:#aaa;font-weight:700}
+.discount-tag{
+  padding:7px 12px;border-radius:999px;
+  background:linear-gradient(135deg,var(--primary),var(--contrast));
+  color:#050816;font-size:12px;font-weight:900;
+}
+.vip-label,.featured-label{
+  position:absolute;top:16px;padding:9px 14px;border-radius:999px;
+  background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.2);font-size:12px;font-weight:900;
+}
+.vip-label{left:16px}
+.featured-label{right:16px;color:var(--contrast)}
+
+.detail-wrap{max-width:960px;margin:auto}
+.media-preview{position:relative;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;border:1px solid var(--border)}
+.media-preview img,.media-preview iframe{width:100%;height:100%;border:0;object-fit:cover}
+.play-button{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.3)}
+.play-button i{width:82px;height:82px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--contrast));color:#050816;font-size:30px}
+.download-list{display:grid;gap:14px;margin-top:24px}
+.download-link{display:flex;justify-content:center;gap:10px;padding:15px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--contrast));color:#050816;font-weight:900;text-decoration:none}
+
+.admin-panel{
+  position:fixed;inset:0;z-index:3000;background:
+  radial-gradient(circle at top left,color-mix(in srgb,var(--primary) 24%,transparent),transparent 32%),
+  radial-gradient(circle at bottom right,color-mix(in srgb,var(--contrast) 18%,transparent),transparent 32%),
+  rgba(3,7,18,.97);
+  backdrop-filter:blur(24px);display:none;overflow:auto;padding:28px;
+}
+.admin-panel.open{display:block}
+.admin-head,.admin-sidebar,.admin-editor,.admin-login-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+  border:1px solid var(--border);border-radius:28px;box-shadow:0 24px 70px rgba(0,0,0,.42)
+}
+.admin-head{display:flex;justify-content:space-between;align-items:center;padding:20px;margin-bottom:22px}
+.admin-head h2,.admin-sidebar h3,.admin-editor h3{font-family:'Orbitron'}
+.close-admin{width:45px;height:45px;border:0;border-radius:14px;background:rgba(255,255,255,.1);color:white;cursor:pointer}
+
+.admin-login-wrap{min-height:72vh;display:grid;place-items:center}
+.admin-login-card{max-width:470px;width:100%;padding:38px;text-align:center;position:relative;overflow:hidden}
+.admin-login-card::before{
+  content:"";position:absolute;inset:-2px;z-index:-1;
+  background:linear-gradient(135deg,var(--primary),transparent,var(--contrast));filter:blur(28px);opacity:.45;
+}
+.login-icon{
+  width:82px;height:82px;margin:0 auto 20px;border-radius:26px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--primary),var(--contrast));color:#050816;font-size:32px;
+}
+.admin-box{display:grid;gap:14px}
+.admin-box input,.admin-box textarea,.admin-box select{
+  width:100%;padding:14px;border-radius:14px;border:1px solid var(--border);
+  background:rgba(0,0,0,.34);color:white;outline:none;
+}
+.admin-box input:focus,.admin-box textarea:focus,.admin-box select:focus{
+  border-color:var(--contrast);box-shadow:0 0 0 4px color-mix(in srgb,var(--contrast) 16%,transparent);
+}
+.admin-dashboard{display:grid;grid-template-columns:310px 1fr;gap:22px}
+.admin-sidebar,.admin-editor{padding:24px}
+.admin-form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+.full{grid-column:1/-1}
+.hidden{display:none!important}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+.admin-stat{padding:18px;border-radius:18px;background:rgba(0,0,0,.24);margin-top:16px;border:1px solid rgba(255,255,255,.08)}
+.admin-stat strong{font-size:26px;color:var(--contrast);display:block}
+.color-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.color-grid input{height:48px;padding:6px}
+
+footer{padding:35px;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,.08)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:850px){
+  .navbar{flex-direction:column}
+  .hero h1{font-size:46px}
+  .view{padding:175px 20px 60px}
+  .features,.home-paid{padding:65px 20px}
+  .admin-dashboard,.admin-form-grid,.color-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <img id="siteLogo" class="logo-img" src="" alt="AXB Logo">
+    <span class="brand-main">AXB</span> <span class="brand-accent">Community</span>
+  </div>
+
+  <div class="nav-links">
+    <a href="#" onclick="showView('homeView')"><i class="fas fa-house"></i> Home</a>
+    <a id="discordLink" href="#" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+    <a id="youtubeLink" href="#" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+    <a href="#" onclick="showView('paidView')"><i class="fas fa-crown"></i> Paid</a>
+    <a href="#" onclick="showView('freeView')"><i class="fa-solid fa-gift"></i> Free</a>
+    <button class="admin-open" onclick="openAdmin()"><i class="fa-solid fa-user-shield"></i> Admin</button>
+  </div>
+</nav>
+
+<main id="homeView" class="view active">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge"><i class="fa-solid fa-crown"></i> PREMIUM GAMING COMMUNITY</div>
+      <h1>WELCOME TO<br><span>AXB COMMUNITY</span></h1>
+      <p>Professional gaming platform with premium products, clean support, fast delivery, free resources and trusted AXB community experience.</p>
+      <div style="margin-top:34px">
+        <button class="btn primary" onclick="showView('paidView')"><i class="fa-solid fa-crown"></i> PAID PRODUCTS</button>
+        <button class="btn secondary" onclick="showView('freeView')"><i class="fa-solid fa-gift"></i> FREE PRODUCTS</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2 class="section-title">COMMUNITY FEATURES</h2>
+    <p class="section-subtitle">Premium look, professional products and quick support.</p>
+    <div class="cards">
+      <div class="card"><h3>Premium Support</h3><p>Fast help for paid and free users.</p></div>
+      <div class="card"><h3>Clean Products</h3><p>Organized product pages with media preview.</p></div>
+      <div class="card"><h3>Discount Offers</h3><p>Admin can set discount on paid products.</p></div>
+      <div class="card"><h3>Custom Theme</h3><p>Admin can change website colors anytime.</p></div>
+    </div>
+  </section>
+
+  <section class="home-paid">
+    <h2 class="section-title">FEATURED PAID PRODUCTS</h2>
+    <p class="section-subtitle">Best premium products with discount and featured badges.</p>
+    <div id="homePaidGrid" class="product-grid"></div>
+  </section>
+</main>
+
+<section id="freeView" class="view">
+  <h2 class="section-title">FREE PRODUCTS</h2>
+  <p class="section-subtitle">Free panel/bypass videos and emulator download links.</p>
+  <div id="freeGrid" class="product-grid"></div>
+</section>
+
+<section id="paidView" class="view">
+  <h2 class="section-title">PAID PRODUCTS</h2>
+  <p class="section-subtitle">Discounted premium products. Click Buy Now to contact on WhatsApp.</p>
+  <div id="paidGrid" class="product-grid"></div>
+</section>
+
+<section id="detailView" class="view">
+  <div id="detailContent" class="detail-wrap"></div>
+</section>
+
+<aside id="adminPanel" class="admin-panel">
+  <div class="admin-head">
+    <div>
+      <h2><i class="fa-solid fa-user-shield"></i> Admin Dashboard</h2>
+      <p style="color:var(--muted);margin-top:6px">Manage products, discounts, visibility, colors and media.</p>
+    </div>
+    <button class="close-admin" onclick="closeAdmin()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <div id="loginBox" class="admin-login-wrap">
+    <div class="admin-login-card">
+      <div class="login-icon"><i class="fa-solid fa-lock"></i></div>
+      <h2 style="font-family:Orbitron;margin-bottom:10px">Secure Admin Login</h2>
+      <p style="color:var(--muted);margin-bottom:22px">Enter credentials to manage AXB Community.</p>
+      <div class="admin-box">
+        <input id="adminUser" placeholder="Username">
+        <input id="adminPass" type="password" placeholder="Password">
+        <button class="btn primary" onclick="adminLogin()">Login Dashboard</button>
+        <p id="loginMsg" style="color:#fca5a5;text-align:center"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="dashboardBox" class="admin-dashboard hidden">
+    <div class="admin-sidebar">
+      <h3>Dashboard</h3>
+      <p style="color:var(--muted);margin-top:8px">All changes save in browser localStorage.</p>
+
+      <div class="admin-stat"><strong id="freeCount">0</strong>Free Products</div>
+      <div class="admin-stat"><strong id="paidCount">0</strong>Paid Products</div>
+      <div class="admin-stat"><strong id="hiddenCount">0</strong>Hidden Products</div>
+
+      <h3 style="margin-top:24px">Theme Colors</h3>
+      <div class="admin-box color-grid" style="margin-top:14px">
+        <div>
+          <label>Primary Purple</label>
+          <input type="color" id="editPrimaryColor">
+        </div>
+        <div>
+          <label>Contrast Color</label>
+          <input type="color" id="editContrastColor">
+        </div>
+      </div>
+
+      <button class="btn primary" onclick="saveThemeColors()">Apply Colors</button>
+      <button class="btn secondary" onclick="adminLogout()">Logout</button>
+    </div>
+
+    <div class="admin-editor">
+      <h3>Product & Website Editor</h3>
+
+      <div class="admin-box admin-form-grid">
+        <div class="full"><label>Logo URL</label><input id="editLogo"></div>
+        <div><label>Discord URL</label><input id="editDiscord"></div>
+        <div><label>YouTube URL</label><input id="editYoutube"></div>
+
+        <div>
+          <label>Product Type</label>
+          <select id="productType" onchange="loadAdminProductList()">
+            <option value="freeProducts">Free Products</option>
+            <option value="paidProducts">Paid Products</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Select Product</label>
+          <select id="productKey" onchange="loadSelectedProduct()"></select>
+        </div>
+
+        <div><label>Title</label><input id="editTitle"></div>
+        <div><label>Price</label><input id="editPrice" placeholder="Rs 1500"></div>
+
+        <div><label>Discount %</label><input id="editDiscount" type="number" min="0" max="100" placeholder="20"></div>
+        <div>
+          <label>Featured Product</label>
+          <select id="editFeatured">
+            <option value="false">Not Featured</option>
+            <option value="true">Featured</option>
+          </select>
+        </div>
+
+        <div class="full"><label>Video URL / Image URL</label><input id="editMedia"></div>
+        <div class="full"><label>Description</label><textarea id="editDescription" rows="4"></textarea></div>
+
+        <div><label>Main Link / WhatsApp URL</label><input id="editLink"></div>
+        <div><label>Second Download Link</label><input id="editSecondLink" placeholder="Only for Emulator, e.g. Bluestacks 5"></div>
+
+        <div>
+          <label>Visibility</label>
+          <select id="editHidden">
+            <option value="false">Show Product</option>
+            <option value="true">Hide Product</option>
+          </select>
+        </div>
+
+        <div class="full admin-actions">
+          <button class="btn primary" onclick="saveAdminChanges()">Save Changes</button>
+          <button class="btn secondary" onclick="addProduct()">Add Product</button>
+          <button class="btn danger" onclick="deleteProduct()">Delete Product</button>
+          <button class="btn secondary" onclick="resetData()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<footer>© 2026 AXB COMMUNITY • PREMIUM PROFESSIONAL GAMING</footer>
+
+<script>
+const DEFAULT_DATA={
+  theme:{primary:"#8b5cf6",contrast:"#22d3ee"},
+  logo:"https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExdnR1c2Ezcmp3YnZmcmY4MWp3aGc4emljbmdhZmwwMzV2NWp6MXRrYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/dYjJX8T5niD8DFiwig/giphy.gif",
+  links:{discord:"https://discord.gg/YOURSERVER",youtube:"https://youtube.com/@YOURCHANNEL"},
+  freeProducts:{
+    panel:{
+      title:"Free Panel",
+      type:"video",
+      icon:"fa-solid fa-gamepad",
+      media:"https://www.youtube.com/watch?v=qrJUWv6zoZA",
+      description:"Watch YouTube video guide for Free Panel.",
+      hidden:false,
+      featured:false,
+      downloads:[]
+    },
+    bypass:{
+      title:"Free Bypass",
+      type:"video",
+      icon:"fa-solid fa-shield-halved",
+      media:"https://www.youtube.com/watch?v=qrJUWv6zoZA&start=141",
+      description:"Watch YouTube video guide for Free Bypass.",
+      hidden:false,
+      featured:false,
+      downloads:[]
+    },
+    emulator:{
+      title:"Emulator",
+      type:"image",
+      icon:"fa-solid fa-desktop",
+      media:"https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1200&q=80",
+      description:"Download MSI 5 or Bluestacks 5 emulator.",
+      hidden:false,
+      featured:true,
+      downloads:[
+        {label:"Download MSI 5",url:"https://example.com/msi-5.exe"},
+        {label:"Download Bluestacks 5",url:"https://example.com/bluestacks-5.exe"}
+      ]
+    }
+  },
+  paidProducts:{
+    premiumPanel:{
+      title:"AXB Premium Panel",
+      price:"Rs 1500",
+      discount:20,
+      image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
+      description:"Premium panel access with advanced tools and dedicated support.",
+      hidden:false,
+      featured:true,
+      whatsapp:"https://wa.me/923001234567"
+    },
+    premiumBypass:{
+      title:"AXB Premium Bypass",
+      price:"Rs 2500",
+      discount:10,
+      image:"https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80",
+      description:"Professional bypass package with premium support.",
+      hidden:false,
+      featured:false,
+      whatsapp:"https://wa.me/923001234567"
+    }
+  }
+};
+
+let CONFIG=JSON.parse(localStorage.getItem("axb_site_data"))||structuredClone(DEFAULT_DATA);
+const ADMIN_USERNAME="ahmed";
+const ADMIN_PASSWORD="7541";
+const views=document.querySelectorAll(".view");
+
+function saveData(){localStorage.setItem("axb_site_data",JSON.stringify(CONFIG))}
+function applyTheme(){
+  document.documentElement.style.setProperty("--primary",CONFIG.theme?.primary||"#8b5cf6");
+  document.documentElement.style.setProperty("--contrast",CONFIG.theme?.contrast||"#22d3ee");
+}
+function saveThemeColors(){
+  CONFIG.theme.primary=editPrimaryColor.value;
+  CONFIG.theme.contrast=editContrastColor.value;
+  saveData();applyTheme();alert("Theme colors updated!");
+}
+function showView(id){
+  views.forEach(v=>v.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function applyConfig(){
+  applyTheme();
+  siteLogo.src=CONFIG.logo;
+  discordLink.href=CONFIG.links.discord;
+  youtubeLink.href=CONFIG.links.youtube;
+  renderFreeProducts();
+  renderPaidProducts();
+  updateAdminStats();
+}
+function visibleEntries(obj){return Object.entries(obj).filter(([k,p])=>!p.hidden)}
+function renderFreeProducts(){
+  freeGrid.innerHTML=visibleEntries(CONFIG.freeProducts).map(([key,p])=>`
+    <div class="product-card free" onclick="openProductDetail('${key}')">
+      <i class="${p.icon||'fa-solid fa-box'}"></i>
+      <h3>${p.title}</h3>
+      <p>${p.description||""}</p>
+      ${p.featured?`<span class="discount-tag" style="display:inline-block;margin-top:15px">FEATURED</span>`:""}
+    </div>
+  `).join("");
+}
+function parsePrice(price){
+  const n=String(price||"").replace(/[^\d]/g,"");
+  return Number(n||0);
+}
+function currencyPrefix(price){
+  return String(price||"Rs").replace(/[0-9]/g,"").trim()||"Rs";
+}
+function discountedPrice(price,discount){
+  const amount=parsePrice(price);
+  const d=Number(discount||0);
+  if(!amount||!d)return price;
+  return `${currencyPrefix(price)} ${Math.round(amount-(amount*d/100))}`;
+}
+function paidCard(p){
+  const hasDiscount=Number(p.discount||0)>0;
+  return`
+  <div class="product-card paid">
+    <span class="vip-label">PAID PRODUCT</span>
+    ${p.featured?`<span class="featured-label">FEATURED</span>`:""}
+    <img class="paid-image" src="${p.image}" alt="${p.title}">
+    <div class="paid-info">
+      <h3>${p.title}</h3>
+      <div class="price-row">
+        ${hasDiscount?`<span class="old-price">${p.price}</span><span class="price-tag">${discountedPrice(p.price,p.discount)}</span><span class="discount-tag">${p.discount}% OFF</span>`:`<span class="price-tag">${p.price||"Price N/A"}</span>`}
+      </div>
+      <p>${p.description}</p>
+      <a class="btn primary" href="${p.whatsapp}" target="_blank"><i class="fa-brands fa-whatsapp"></i> BUY NOW</a>
+    </div>
+  </div>`;
+}
+function renderPaidProducts(){
+  const html=visibleEntries(CONFIG.paidProducts).map(([k,p])=>paidCard(p)).join("");
+  paidGrid.innerHTML=html;
+  homePaidGrid.innerHTML=html;
+}
+function getYouTubeId(url){
+  if(!url)return"";
+  url=url.replaceAll("&amp;","&").trim();
+  if(/^[a-zA-Z0-9_-]{8,}$/.test(url)&&!url.includes("http"))return url;
+  try{
+    let u=new URL(url);
+    if(u.hostname.includes("youtu.be"))return u.pathname.slice(1);
+    if(u.searchParams.get("v"))return u.searchParams.get("v");
+    if(u.pathname.includes("/embed/"))return u.pathname.split("/embed/")[1].split("?")[0];
+    if(u.pathname.includes("/shorts/"))return u.pathname.split("/shorts/")[1].split("?")[0];
+  }catch{}
+  return"";
+}
+function getYouTubeEmbedUrl(url){
+  const id=getYouTubeId(url);
+  if(!id)return url;
+  let start="";
+  try{
+    const u=new URL(url.replaceAll("&amp;","&"));
+    start=u.searchParams.get("start")||u.searchParams.get("t")||"";
+  }catch{}
+  return`https://www.youtube.com/embed/${id}?autoplay=1${start?`&start=${String(start).replace("s","")}`:""}`;
+}
+function getYouTubeThumbnail(url){
+  const id=getYouTubeId(url);
+  return id?`https://img.youtube.com/vi/${id}/maxresdefault.jpg`:url;
+}
+function openProductDetail(key){
+  const p=CONFIG.freeProducts[key];
+  const isVideo=p.type==="video";
+  detailContent.innerHTML=`
+    <h2 class="section-title">${p.title}</h2>
+    <p class="section-subtitle">${p.description||""}</p>
+
+    <div id="mediaPreview" class="media-preview" ${isVideo?`onclick="playVideo('${key}')"`:""}>
+      <img src="${isVideo?getYouTubeThumbnail(p.media):p.media}" alt="${p.title}">
+      ${isVideo?`<div class="play-button"><i class="fa-solid fa-play"></i></div>`:""}
+    </div>
+
+    <div class="download-list">
+      ${(p.downloads||[]).map(d=>`
+        <a class="download-link" href="${d.url}" target="_blank">
+          <i class="fa-solid fa-download"></i> ${d.label}
+        </a>
+      `).join("")}
+    </div>
+
+    <br>
+    <button class="btn secondary" onclick="showView('freeView')">
+      <i class="fa-solid fa-arrow-left"></i> Back
+    </button>
+  `;
+  showView("detailView");
+}
+function playVideo(key){
+  const p=CONFIG.freeProducts[key];
+  mediaPreview.innerHTML=`<iframe src="${getYouTubeEmbedUrl(p.media)}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+}
+function openAdmin(){adminPanel.classList.add("open")}
+function closeAdmin(){adminPanel.classList.remove("open")}
+function adminLogin(){
+  if(adminUser.value.trim()===ADMIN_USERNAME&&adminPass.value.trim()===ADMIN_PASSWORD){
+    loginBox.classList.add("hidden");
+    dashboardBox.classList.remove("hidden");
+    loadAdminMainFields();
+    loadAdminProductList();
+    loginMsg.textContent="";
+  }else loginMsg.textContent="Wrong username or password.";
+}
+function adminLogout(){
+  loginBox.classList.remove("hidden");
+  dashboardBox.classList.add("hidden");
+  adminUser.value="";
+  adminPass.value="";
+}
+function loadAdminMainFields(){
+  editLogo.value=CONFIG.logo;
+  editDiscord.value=CONFIG.links.discord;
+  editYoutube.value=CONFIG.links.youtube;
+  editPrimaryColor.value=CONFIG.theme?.primary||"#8b5cf6";
+  editContrastColor.value=CONFIG.theme?.contrast||"#22d3ee";
+}
+function updateAdminStats(){
+  if(!window.freeCount)return;
+  freeCount.textContent=Object.keys(CONFIG.freeProducts).length;
+  paidCount.textContent=Object.keys(CONFIG.paidProducts).length;
+  hiddenCount.textContent=[
+    ...Object.values(CONFIG.freeProducts),
+    ...Object.values(CONFIG.paidProducts)
+  ].filter(p=>p.hidden).length;
+}
+function loadAdminProductList(){
+  const type=productType.value;
+  productKey.innerHTML=Object.entries(CONFIG[type]).map(([k,p])=>`<option value="${k}">${p.hidden?"🙈 ":""}${p.featured?"⭐ ":""}${p.title}</option>`).join("");
+  loadSelectedProduct();
+}
+function loadSelectedProduct(){
+  const type=productType.value,key=productKey.value,p=CONFIG[type][key];
+  if(!p)return;
+
+  editTitle.value=p.title||"";
+  editDescription.value=p.description||"";
+  editHidden.value=String(!!p.hidden);
+  editFeatured.value=String(!!p.featured);
+
+  if(type==="freeProducts"){
+    editPrice.value="";
+    editDiscount.value="";
+    editMedia.value=p.media||"";
+    editLink.value=p.downloads?.[0]?.url||"";
+    editSecondLink.value=p.downloads?.[1]?.url||"";
+  }else{
+    editPrice.value=p.price||"";
+    editDiscount.value=p.discount||0;
+    editMedia.value=p.image||"";
+    editLink.value=p.whatsapp||"";
+    editSecondLink.value="";
+  }
+}
+function saveAdminChanges(){
+  CONFIG.logo=editLogo.value.trim();
+  CONFIG.links.discord=editDiscord.value.trim();
+  CONFIG.links.youtube=editYoutube.value.trim();
+
+  const type=productType.value,key=productKey.value,p=CONFIG[type][key];
+  p.title=editTitle.value.trim();
+  p.description=editDescription.value.trim();
+  p.hidden=editHidden.value==="true";
+  p.featured=editFeatured.value==="true";
+
+  if(type==="freeProducts"){
+    p.media=editMedia.value.trim();
+
+    if(key==="emulator" || p.type==="image"){
+      p.type="image";
+      p.downloads=[
+        {label:"Download MSI 5",url:editLink.value.trim()},
+        {label:"Download Bluestacks 5",url:editSecondLink.value.trim()}
+      ];
+    }else{
+      p.type="video";
+      p.downloads=[];
+    }
+  }else{
+    p.price=editPrice.value.trim();
+    p.discount=Number(editDiscount.value||0);
+    p.image=editMedia.value.trim();
+    p.whatsapp=editLink.value.trim();
+  }
+
+  saveData();
+  applyConfig();
+  loadAdminProductList();
+  alert("Saved successfully!");
+}
+function addProduct(){
+  const type=productType.value;
+  const name=prompt("New product title?");
+  if(!name)return;
+  const key="product_"+Date.now();
+
+  CONFIG[type][key]=type==="freeProducts"
+    ?{
+      title:name,type:"video",icon:"fa-solid fa-box",media:"",
+      description:"New free product.",hidden:false,featured:false,downloads:[]
+    }
+    :{
+      title:name,price:"Rs 0000",discount:0,
+      image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
+      description:"New paid product.",hidden:false,featured:false,
+      whatsapp:"https://wa.me/923001234567"
+    };
+
+  saveData();
+  applyConfig();
+  loadAdminProductList();
+  productKey.value=key;
+  loadSelectedProduct();
+}
+function deleteProduct(){
+  const type=productType.value,key=productKey.value;
+  if(!key||!confirm("Delete this product permanently?"))return;
+  delete CONFIG[type][key];
+  saveData();
+  applyConfig();
+  loadAdminProductList();
+}
+function resetData(){
+  if(!confirm("Reset all data?"))return;
+  localStorage.removeItem("axb_site_data");
+  CONFIG=structuredClone(DEFAULT_DATA);
+  applyConfig();
+  loadAdminMainFields();
+  loadAdminProductList();
+  updateAdminStats();
+  alert("Reset done successfully!");
+}
+
+applyConfig();
+</script>
+</body>
+</html>
